@@ -1,11 +1,20 @@
 import { buildServiceMetadata, serviceList } from "../service-data";
 import ServicePage from "../service-page";
 import { celinaPage } from "../location-page-data";
+import {
+  celinaFrontYardPage,
+  celinaLandscapeDesignPage,
+} from "../celina-seo-page-data";
 import { landscapeDesignPage } from "../seo-page-data";
 
 export const metadata = buildServiceMetadata(celinaPage);
 
-const celinaRelatedPages = [landscapeDesignPage, ...serviceList];
+const celinaRelatedPages = [
+  celinaFrontYardPage,
+  celinaLandscapeDesignPage,
+  landscapeDesignPage,
+  ...serviceList,
+];
 
 export default function CelinaLandscapingPage() {
   return (

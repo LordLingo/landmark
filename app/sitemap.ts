@@ -1,4 +1,8 @@
 import type { MetadataRoute } from "next";
+import {
+  celinaFrontYardPage,
+  celinaLandscapeDesignPage,
+} from "./celina-seo-page-data";
 import { lightingPages, lightingPath } from "./landscape-lighting/data";
 import { locationPageList } from "./location-page-data";
 import { serviceList } from "./service-data";
@@ -31,6 +35,8 @@ const prioritySeoPages = [
           : 0.92,
   })),
 ];
+
+const celinaSeoPages = [celinaFrontYardPage, celinaLandscapeDesignPage];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -71,6 +77,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly" as const,
       priority: page.priority,
+    })),
+    ...celinaSeoPages.map((page) => ({
+      url: absoluteUrl(`/${page.slug}`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
     })),
     ...serviceList.filter(service => service.slug !== "landscape-lighting-prosper-tx").map((service) => ({
       url: absoluteUrl(`/${service.slug}`),

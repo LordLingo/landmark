@@ -259,15 +259,16 @@ export const mckinneyPage: ServicePageData = {
 
 export const celinaPage: ServicePageData = {
   slug: "celina-tx",
-  navLabel: "Residential landscaping in Celina, TX",
+  navLabel: "Celina landscaping company",
   shortLabel: "Celina, TX",
-  eyebrow: "Landscaping company · Celina, Texas",
-  title: "Give a new Celina home the landscape it was always meant to have.",
+  eyebrow: "Celina landscaping company · Design + installation",
+  title:
+    "Celina landscaping for new homes, established properties and long-term growth.",
   intro:
-    "Landmark helps Celina homeowners move beyond builder-basic landscaping with a complete plan for planting, natural stone, drainage, irrigation, lighting and long-term growth.",
-  metaTitle: "Landscaping Company Celina, TX",
+    "Landmark provides residential landscape design and installation in Celina, helping homeowners coordinate front yards, planting, natural stone, drainage, irrigation and lighting around one complete property plan.",
+  metaTitle: "Celina Landscaping Company",
   metaDescription:
-    "Residential landscaping in Celina, TX for new and established homes, including design, planting, stone, drainage, lighting and irrigation support.",
+    "Celina landscaping company for residential design and installation, front yards, planting, natural stone, drainage, lighting and irrigation support.",
   heroImage: "/images/texas-home-after-stone.webp",
   heroAlt:
     "Completed North Texas front-yard landscape with layered planting and natural stone around a tree",
@@ -333,6 +334,32 @@ export const celinaPage: ServicePageData = {
       },
     ],
   },
+  localResources: {
+    eyebrow: "Plan a Celina landscaping project",
+    title: "Choose the right starting point for the property.",
+    intro:
+      "Explore a focused front-yard project, begin with a complete landscape design or review current Celina watering guidance before choosing an installation schedule.",
+    links: [
+      {
+        title: "Front-yard landscaping in Celina",
+        copy:
+          "Plan planting, natural stone and a stronger arrival for a new or established Celina home.",
+        href: "/front-yard-landscaping-celina-tx",
+      },
+      {
+        title: "Landscape design in Celina",
+        copy:
+          "Create one direction for planting, drainage, irrigation, lighting and phased installation across the property.",
+        href: "/landscape-design-celina-tx",
+      },
+      {
+        title: "Celina watering restrictions",
+        copy:
+          "Check the current watering stage, restricted hours and new-landscape guidance before scheduling planting or irrigation changes.",
+        href: "/water-restrictions/celina-tx",
+      },
+    ],
+  },
   process: [
     {
       title: "Start with the new property",
@@ -378,9 +405,9 @@ export const celinaPage: ServicePageData = {
     },
   ],
   searchTerms: [
-    "New-home landscaping",
-    "Landscape design",
-    "Planting + drainage",
+    "Celina landscaping",
+    "Design + installation",
+    "Front yards + planting",
     "Celina TX",
   ],
 };
