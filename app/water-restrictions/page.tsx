@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import SiteNavigation from "../site-navigation";
 import { absoluteUrl } from "../site-url";
 import {
+  getWaterRestrictionCities,
   lastVerified,
-  waterRestrictionCities,
 } from "./water-restriction-data";
 import {
   WaterDrop,
   WaterResourceFooter,
 } from "./water-resource-shared";
 import WaterTools from "./water-tools";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: {
@@ -71,6 +73,7 @@ const careTips = [
 ];
 
 export default function WaterRestrictionsPage() {
+  const waterRestrictionCities = getWaterRestrictionCities();
   const pageUrl = absoluteUrl("/water-restrictions");
   const jsonLd = {
     "@context": "https://schema.org",
@@ -83,7 +86,7 @@ export default function WaterRestrictionsPage() {
         description:
           "A community guide to watering schedules and water-conscious landscape care in five North Texas cities.",
         datePublished: "2026-07-26",
-        dateModified: "2026-08-12",
+        dateModified: "2026-11-16",
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: absoluteUrl("/images/irrigation-turf-project.webp"),

@@ -4,9 +4,9 @@ import { locationPageList } from "./location-page-data";
 import { serviceList } from "./service-data";
 import { landscapeDesignPage } from "./seo-page-data";
 import { absoluteUrl } from "./site-url";
-import { waterRestrictionCities } from "./water-restrictions/water-restriction-data";
+import { waterRestrictionCitySlugs } from "./water-restrictions/water-restriction-data";
 
-const lastModified = new Date("2026-10-05T00:00:00-05:00");
+const lastModified = new Date("2026-11-16T00:00:00-06:00");
 
 const christmasCitySlugs = [
   "prosper-tx",
@@ -84,8 +84,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.82,
     },
-    ...waterRestrictionCities.map((city) => ({
-      url: absoluteUrl(`/water-restrictions/${city.slug}`),
+    ...waterRestrictionCitySlugs.map((slug) => ({
+      url: absoluteUrl(`/water-restrictions/${slug}`),
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.78,

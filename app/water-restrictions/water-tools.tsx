@@ -1,7 +1,10 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { waterRestrictionCities } from "./water-restriction-data";
+import {
+  getWaterRestrictionCities,
+  type WaterRestrictionCity,
+} from "./water-restriction-data";
 
 type DetailOption = {
   value: string;
@@ -9,7 +12,7 @@ type DetailOption = {
   schedule: string;
 };
 
-const cityDetails: Record<
+const baseCityDetails: Record<
   string,
   {
     question: string;
@@ -115,6 +118,76 @@ const cityDetails: Record<
   },
 };
 
+function getCityDetails(waterRestrictionCities: WaterRestrictionCity[]) {
+  const cityDetails = { ...baseCityDetails };
+  const prosper = waterRestrictionCities.find(
+    (city) => city.slug === "prosper-tx",
+  );
+  const frisco = waterRestrictionCities.find(
+    (city) => city.slug === "frisco-tx",
+  );
+
+  if (prosper) {
+    cityDetails["prosper-tx"] = {
+      question: "Which Prosper watering zone is the property in?",
+      placeholder: "Choose the zone from Prosper’s map",
+      options: prosper.schedule
+        .filter((item) => item.label.startsWith("Zone "))
+        .map((item) => ({
+          value: item.label,
+          label: item.label,
+          schedule: item.value,
+        }))
+        .concat({
+          value: "Not sure",
+          label: "I need to check the official zone map",
+          schedule: "Confirm the property zone on Prosper’s official map",
+        }),
+    };
+  }
+
+  if (frisco?.status.startsWith("Winter")) {
+    cityDetails["frisco-tx"] = {
+      question: "What do you need to water?",
+      placeholder: "Choose the landscape area",
+      options: [
+        {
+          value: "Lawn grass",
+          label: "Regular lawn grass",
+          schedule:
+            "Automatic sprinkler watering is not allowed November 1–March 31",
+        },
+        {
+          value: "Trees or plants",
+          label: "Trees or plants",
+          schedule:
+            "Hand watering or targeted irrigation up to 2 hours daily, when needed",
+        },
+        {
+          value: "New landscaping",
+          label: "New landscaping or erosion control",
+          schedule: "Apply for a temporary exemption before work begins",
+        },
+      ],
+    };
+  } else if (frisco) {
+    const season = frisco.status.split(" schedule")[0].toLowerCase();
+    cityDetails["frisco-tx"] = {
+      question: "What is the regular trash day?",
+      placeholder: "Choose the regular trash day",
+      options: frisco.schedule
+        .filter((item) => item.label.endsWith("trash day"))
+        .map((item) => ({
+          value: item.label.replace(" trash day", ""),
+          label: item.label.replace(" trash day", ""),
+          schedule: `${item.value} during the ${season} schedule`,
+        })),
+    };
+  }
+
+  return cityDetails;
+}
+
 const symptoms = [
   { value: "Brown patches", label: "Brown or thinning lawn patches" },
   { value: "Drooping plants", label: "Drooping, scorched or dying plants" },
@@ -191,6 +264,14 @@ function diagnose(symptom: string, soil: string, system: string) {
 }
 
 export default function WaterTools() {
+  const waterRestrictionCities = useMemo(
+    () => getWaterRestrictionCities(),
+    [],
+  );
+  const cityDetails = useMemo(
+    () => getCityDetails(waterRestrictionCities),
+    [waterRestrictionCities],
+  );
   const [citySlug, setCitySlug] = useState("");
   const [detail, setDetail] = useState("");
   const [email, setEmail] = useState("");

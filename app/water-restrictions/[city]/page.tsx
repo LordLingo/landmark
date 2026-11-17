@@ -5,8 +5,9 @@ import SiteNavigation from "../../site-navigation";
 import { absoluteUrl } from "../../site-url";
 import {
   getWaterRestrictionCity,
+  getWaterRestrictionCities,
   lastVerified,
-  waterRestrictionCities,
+  waterRestrictionCitySlugs,
 } from "../water-restriction-data";
 import {
   WaterDrop,
@@ -17,10 +18,11 @@ type CityWaterPageProps = {
   params: Promise<{ city: string }>;
 };
 
+export const dynamic = "force-dynamic";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return waterRestrictionCities.map((city) => ({ city: city.slug }));
+  return waterRestrictionCitySlugs.map((city) => ({ city }));
 }
 
 export async function generateMetadata({
@@ -72,6 +74,7 @@ export default async function CityWaterRestrictionPage({
     notFound();
   }
 
+  const waterRestrictionCities = getWaterRestrictionCities();
   const pageUrl = absoluteUrl(`/water-restrictions/${city.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -82,7 +85,7 @@ export default async function CityWaterRestrictionPage({
         headline: `${city.city}, TX Watering Restrictions & Schedule`,
         description: city.intro,
         datePublished: "2026-07-26",
-        dateModified: "2026-08-12",
+        dateModified: "2026-11-16",
         image: absoluteUrl("/images/irrigation-turf-project.webp"),
         mainEntityOfPage: pageUrl,
         isPartOf: {
