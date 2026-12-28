@@ -21,6 +21,9 @@ export type WaterRestrictionCity = {
 
 export const lastVerified = "November 16, 2026";
 
+const friscoWarmSeasonTimeRule =
+  "No automatic irrigation from 10 a.m. to 6 p.m., April 1–October 31.";
+
 const baseWaterRestrictionCities: WaterRestrictionCity[] = [
   {
     slug: "celina-tx",
@@ -107,10 +110,9 @@ const baseWaterRestrictionCities: WaterRestrictionCity[] = [
     scheduleLabel: "Once weekly on regular trash day",
     scheduleDetail:
       "Fall irrigation is limited to the property’s regular trash day. Frisco’s detailed schedule says second watering days are not available during fall.",
-    timeRule:
-      "No automatic irrigation from 10 a.m. to 6 p.m., April 1–October 31.",
+    timeRule: friscoWarmSeasonTimeRule,
     newLandscapeRule:
-      "Temporary exemptions may allow daily watering for up to 30 days for new construction or severe erosion control. Apply before work begins; approval is not guaranteed. Hand watering may establish new plants without an exemption.",
+      "Temporary exemptions may allow daily watering for up to 30 days for new construction or severe erosion control. Apply before work begins; approval is not guaranteed. The 10 a.m.–6 p.m. restriction on automatic irrigation still applies April 1–October 31, even with an approved exemption. Hand watering may establish new plants without an exemption.",
     rules: [
       "Fall spray and rotor irrigation is limited to the property’s regular trash day.",
       "Watering more than once per week is not allowed during the fall schedule.",
@@ -276,7 +278,7 @@ function getFriscoSeasonalData(
       scheduleLabel: "Once weekly on regular trash day",
       scheduleDetail:
         "Spring irrigation is limited to the property’s regular trash day. Second watering days are not available during spring.",
-      timeRule: "No irrigation from 10 a.m. to 6 p.m.",
+      timeRule: friscoWarmSeasonTimeRule,
       rules: [
         "Spring lawn irrigation is limited to the property’s regular trash day.",
         "Watering more than once per week is not allowed during the spring schedule.",
@@ -298,7 +300,7 @@ function getFriscoSeasonalData(
       scheduleLabel: "Trash day + optional second day",
       scheduleDetail:
         "The second summer day does not increase the total amount of water allowed; it only splits the weekly watering time.",
-      timeRule: "No irrigation from 10 a.m. to 6 p.m.",
+      timeRule: friscoWarmSeasonTimeRule,
       rules: [
         "Water once per week on the property’s regular trash day.",
         "Use the assigned second day only when needed to split the same weekly watering time.",
