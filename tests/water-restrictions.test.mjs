@@ -40,6 +40,25 @@ test("Frisco schedule changes automatically at every seasonal boundary", () => {
   }
 });
 
+test("Frisco's warm-season hours apply to automatic irrigation even with an exemption", () => {
+  for (const date of ["2027-04-01", "2027-06-01", "2027-09-01", "2027-10-31"]) {
+    const city = waterData.getWaterRestrictionCity("frisco-tx", centralNoon(date));
+    assert.equal(
+      city.timeRule,
+      "No automatic irrigation from 10 a.m. to 6 p.m., April 1–October 31.",
+    );
+    assert.match(city.newLandscapeRule, /even with an approved exemption/);
+  }
+
+  for (const date of ["2027-03-31", "2027-11-01"]) {
+    const city = waterData.getWaterRestrictionCity("frisco-tx", centralNoon(date));
+    assert.equal(
+      city.timeRule,
+      "Automatic lawn sprinkler watering is prohibited November 1–March 31.",
+    );
+  }
+});
+
 test("Prosper schedule changes automatically between winter and warm seasons", () => {
   const winter = waterData.getWaterRestrictionCity(
     "prosper-tx",
