@@ -15,7 +15,7 @@ const locationLinks = [
   { slug: "celina-tx", navLabel: "Landscaping in Celina, TX" },
   { slug: "the-colony-tx", navLabel: "Landscaping in The Colony, TX" },
 ];
-const navigationServices = [
+const innerServices = [
   {
     slug: "christmas-lights",
     navLabel: "Christmas light installation",
@@ -27,6 +27,8 @@ const navigationServices = [
   ...serviceList,
   ...locationLinks,
 ];
+
+const homeServices = innerServices.filter((service) => service.slug !== "christmas-lights");
 
 type SiteNavigationProps = {
   variant?: "home" | "inner";
@@ -44,6 +46,7 @@ export default function SiteNavigation({
   const headerRef = useRef<HTMLElement>(null);
   const servicesCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const navigationServices = variant === "home" ? homeServices : innerServices;
   const homeHref = variant === "home" ? "#top" : "/";
   const transformationHref =
     variant === "home" ? "#transformation" : "/#transformation";

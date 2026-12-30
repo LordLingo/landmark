@@ -11,7 +11,6 @@
 - [Stone borders and walkways](https://golandmarktx.com/stone-borders-walkways-prosper-tx): Define beds and connect outdoor spaces.
 - [Landscape lighting](https://golandmarktx.com/landscape-lighting-prosper-tx): Outdoor lighting projects.
 - [Sprinkler repair](https://golandmarktx.com/sprinkler-repair-prosper-tx): Troubleshooting and irrigation repair.
-- [Christmas light installation](https://golandmarktx.com/christmas-lights): Seasonal home lighting; request a quote and confirm availability.
 
 ## Plan a project
 
